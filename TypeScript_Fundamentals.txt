@@ -114,7 +114,7 @@ export keyword -> allows other TypeScript files to import and use this class.
 An object is an actual instance of a class.
 
 
-employeeDetails: any = {
+export class Employee{
 	userName:string;
 	age:number;
 
@@ -126,11 +126,137 @@ employeeDetails: any = {
 
 //creating an object
 
-let emp1 = new Employee("Sneha",34);
-let emp2 = new Employee("Suhas",56);
+emp1 = new Employee("Sneha",34);
+emp2 = new Employee("Suhas",56);
+
+<---------------------------------->
+
+Important interview questions
+
+Q1. What is a class?
+
+A class is a blueprint used to create objects. It defines properties and methods.
+
+Q2. What is an object?
+
+An object is an instance of a class containing actual values.
+
+Q3. What is a constructor?
+
+A constructor is a special method that executes when an object is created and initializes its properties.
+
+Q4. What is the difference between Java and TypeScript classes?
+
+Both support classes, constructors, objects, inheritance and access modifiers. TypeScript additionally provides JavaScript-compatible features and static type checking.
+
+<----------------------------------->
+
+Parameter Property in TS
+
+export class Department {
+
+  constructor(
+    public departmentId: number,
+    public departmentName: string,
+    public location: string,
+    public employeeCount: number
+  ) {}
+
+}
+
+When we add public before a constructor parameter, TypeScript automatically:
+
+1. Creates a class property.
+2. Assigns the constructor parameter to that property.
+
+This is called a parameter property.
+
+-----------------------------
+
+Access Modifiers
+
+TypeScript supports three commonly used access modifiers:
+
+public - Accessible from anywhere
+private - Accessible only within the class
+protected - Accessible within the class and its subclasses
+
+They help control access to class properties and methods.
+
+TypeScript Interfaces
+------------------------
+
+An interface helps define the structure of an object without creating a class.
+
+For example, our Spring Boot API might return:
+{
+  "id": 101,
+  "name": "Rahul",
+  "email": "rahul@gmail.com",
+  "salary": 45000
+}
+
+We can define an interface to describe this structure.
+
+An interface defines the structure or shape of an object.
+
+It specifies:
+- What properties an object should contain.
+- What data types those properties should have.
+- Which properties are mandatory or optional.
+
+A TypeScript interface primarily describes the shape of an object. It doesn't create objects or provide runtime implementation like Java.
+
+Creating interface in TS
+------------------------
+
+export interface Employee{
+	id:number;
+	empName:string;
+	email:string;
+	salary:number;
+	department:string;
+}
+
+Creating an Employee object using interface
+---------------------------------
+
+let employee: Employee = {
+	id:101,
+	empName:"John",
+	email:"john@gmail.com",
+	salary: 45000,
+	department:"HR"
+};
+
+Here, employee is an object of type Employee.
+
+But, what if we miss a property?
+
+TypeScript will show an error because the object doesn't satisfy the Employee interface.
+It helps catch mistakes during development rather than discovering unexpected data structures later.
+
+Optional properties in interfaces
+----------------------------------
+
+TypeScript provides the ? operator for optional properties.
+
+export interface Employee {
+
+  id: number;
+  name: string;
+  email: string;
+  salary: number;
+  department?: string;
+}
 
 
+department?: string;
 
+This means department is optional.
 
+An optional property is a property that doesn't have to be present in an object. We declare it using ? after the property name.
 
+TS interfaces can describe method signatures.
 
+In Angular, interfaces are very commonly used to define API request and response structures.
