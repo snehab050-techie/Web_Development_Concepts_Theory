@@ -260,3 +260,23 @@ An optional property is a property that doesn't have to be present in an object.
 TS interfaces can describe method signatures.
 
 In Angular, interfaces are very commonly used to define API request and response structures.
+
+---------------------------
+
+Important point: TypeScript interfaces provide compile-time type checking. 
+They don't validate incoming JSON at runtime. If an API returns unexpected data, an interface alone won't catch that at runtime.
+
+---------------------------
+
+A quick revision:
+
+- Variables and data types.
+- Arrays.
+- Classes and objects.
+- Constructors and this.
+- Interfaces.
+- Optional properties.
+- Arrays of interface objects.
+
+In Angular applications, we commonly use interfaces to represent API request and response data. 
+Classes are useful when we need object initialization or behaviour.
