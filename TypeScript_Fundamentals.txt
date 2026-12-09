@@ -42,3 +42,95 @@ employeeDetails : any = {
 	age : 45,
 	isActive : true
 };
+
+However, using any too much removes TypeScript's main advantage: type safety.
+In Angular, we'll generally prefer proper types instead of any.
+
+4. One interesting feature – Type inference
+
+example: 
+
+let employeeName: string = "Rahul";
+
+We explicitly mentioned that employeeName is a string.
+But TypeScript is intelligent enough to understand the type from the assigned value.
+
+So we can write:
+
+let employeeName = "Rahul";
+
+TypeScript automatically understands that employeeName is a string.
+
+Similarly:
+let employeeId = 101;
+let isActive = true;
+
+The types are inferred as number and boolean.
+
+<---------------------->
+
+Today's quick revision
+
+1. What is TypeScript?
+2. Why do we use TypeScript instead of plain JavaScript in Angular?
+3. What are the basic data types?
+4. What is the difference between any and string?
+5. What is type inference?
+
+<---------------------->
+
+TypeScript Classes and Objects
+
+TypeScript also supports classes.
+
+Example:
+
+class Employee{
+	id:number;
+	empName:string;
+	salary:number;
+}
+
+TypeScript also supports constructors.
+A constructor is a special method that gets executed when we create an object of a class.
+
+
+Example:
+
+export class Employee{
+	id:number;
+	empName:string;
+
+	constructor(id:number, empName:string){
+		this.id = id;
+		this.empName = empName;
+	}
+}
+
+export keyword -> allows other TypeScript files to import and use this class.
+
+---------------------
+
+An object is an actual instance of a class.
+
+
+employeeDetails: any = {
+	userName:string;
+	age:number;
+
+	constructor(userName:string, age:number){
+		this.userName = userName;
+		this.age = age;
+	}
+};
+
+//creating an object
+
+let emp1 = new Employee("Sneha",34);
+let emp2 = new Employee("Suhas",56);
+
+
+
+
+
+
