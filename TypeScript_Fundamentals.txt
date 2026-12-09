@@ -1,0 +1,44 @@
+TypeScript
+-------------
+
+TypeScript is a strongly typed programming language built on JavaScript. 
+It adds features like static typing, interfaces and classes. TypeScript code is compiled into JavaScript, which browsers can execute.
+
+Remember: Browsers execute JavaScript, not TypeScript directly.
+
+Variables and data types in TypeScript
+---------------------------------------
+
+A variable is simply a container used to store data.
+
+TypeScript provides several basic data types.
+
+A. string
+
+Used to store text.
+employeeName: string = 'John Doe';
+
+B. number
+
+Used to store integers and decimal values.
+age: number = 54;
+
+C. boolean
+
+isActive: boolean = true;
+Used to store true or false.
+
+D. Array
+
+Used to store multiple values.
+employeeNames: string[] = ["Mark","Alis","Lilly"];
+
+E. any
+
+any means TypeScript will not strictly check the type of that variable.
+
+employeeDetails : any = {
+	empName : "John",
+	age : 45,
+	isActive : true
+};
