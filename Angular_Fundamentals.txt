@@ -1,0 +1,103 @@
+Angular Components
+---------------------
+
+Instead of writing the entire application in one file, Angular allows us to divide the UI into small, 
+reusable parts called components.
+
+A component is a small, independent building block of an Angular application's UI.
+
+A typical Angular component has three main parts:
+
+TypeScript file - Contains the logic and data
+HTML file - Defines what appears on the screen
+CSS file - Controls the appearance and styling
+
+There is also an important thing called the @Component decorator.
+
+It tells Angular that a particular TypeScript class should be treated as a component.
+
+--------------------
+
+src/app/app.ts
+
+the important parts:
+
+- @Component — tells Angular this is a component.
+- selector — the custom HTML tag used to display this component.
+- imports — other components, directives or pipes this component uses.
+- templateUrl — connects the HTML file.
+- styleUrl — connects the CSS file.
+- export class App — TypeScript class containing the component's logic.
+
+For example, the app-root selector is used in src/index.html:
+<app-root></app-root>
+
+That is how Angular knows where to display the root component.
+
+---------------------
+
+Creating a child component/component in Angular
+
+ng generate component employees/employee-list
+
+Short form:
+------------
+
+ng g c employees/employee-list
+
+Component composition
+---------------------
+
+We created child component - EmployeeList, but Angular doesn't automatically display it just because we generated it.
+
+We need to tell the root component to use it.
+
+Step 1: Import EmployeeList in app.ts
+
+Add this import at the top:
+
+import { EmployeeList } from './employees/employee-list/employee-list';
+
+
+Step 2: Add it to the root component's imports array
+
+Currently we have:
+
+imports: [RouterOutlet],
+
+
+Change it to:
+
+imports: [RouterOutlet, EmployeeList],
+
+Step 3: Add the selector in app.html
+
+Open src/app/app.html.
+
+Add this wherever we want the Employee List to appear:
+
+<h1>Employee Management System</h1>
+
+<app-employee-list></app-employee-list>
+
+Remember, <app-employee-list> comes from the selector in our child component.
+
+Step 4: Add content to employee-list.html
+
+<h2>Employee List</h2>
+<p>Our first child component is working!</p>
+
+
+Save all files and check your browser at localhost:4200.
+
+We should see the Employee Management System heading and Employee List content.
+
+<----------------------->
+
+1. What is an Angular component?
+2. What is the purpose of @Component?
+3. What is a selector?
+4. What is a standalone component?
+5. How do you use one component inside another component?
+
+<----------------------->
