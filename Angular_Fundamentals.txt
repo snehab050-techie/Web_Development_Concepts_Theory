@@ -225,3 +225,172 @@ Interpolation	  {{ value }}	           TS → HTML
 Property	 [property]="value"	   TS → HTML
 Event	         (event)="method()"	   HTML → TS
 Two-way	         [(ngModel)]="value"	   Both directions
+
+Directives in Angular
+----------------------
+
+A directive is used to change the behaviour or appearance of an HTML element.
+
+Different Types of Directives:
+
+1. Component -> Component itself is a directive with HTML page -> Creates a reusable UI section
+
+2. Structural Directive -> Adds or removes elements from the DOM -> Helps Angular display elements based on conditions -> *ngIf, *ngFor 
+
+3. Attirbute Directive -> To change the behaviour or appearance if an existing element
+--------------
+
+1. Component Directive -> Component itself is a directive with HTML page -> Creates a reusable UI section
+
+2. Structural Directive -> 
+
+the two commonly used directives: *ngIf and *ngFor
+
+A. *ngIf - Conditional display
+
+Problem: Suppose we want to display an employee's details only if the employee is active.
+
+Import CommonModule in app.ts to use *ngIf and *ngFor  -> beacuse in Angular 17+ version these directives are not
+avilable directly, if we use them without importing CommonModule , we will get warning in console
+
+Example 1 -
+
+app.ts ->
+
+employeeName: string = 'John Doe';
+  age: number = 54;
+  isActive: boolean = false;
+
+app.html ->
+
+ <div *ngIf="isEmployeeActive">
+      <p>Employee Name: Mark</p>
+      <p>Employee Age: 20</p>
+      <p>Is Active: true</p>
+ </div>
+
+Displays details if isEmployeeActive is true. if false the elements are removed from DOM.
+
+Example 2 -
+
+app.ts ->
+
+empArr: Employees[] = [
+    { id: 101, empName: 'Jhon', email: 'jhon@gmail.com', salary: 89000, department: 'IT' },
+    { id: 102, empName: 'Mark', email: 'mark@gmail.com', salary: 89000, department: 'IT' },
+    { id: 103, empName: 'Alis', email: 'alis@gmail.com', salary: 89000, department: 'IT' },
+  ];
+
+app.html ->
+
+<div *ngFor="let emp of empArr">
+	<p>Employee Name: {{ emp.empName }}</p>
+	...
+</div>
+
+-----------------------
+> Modern alternative. If we are on Angular 17 or newer, 
+consider switching to the built-in control flow syntax (@if and @for), 
+which requires zero imports and runs faster:
+
+html :
+
+@if (isVisible) {
+  @for (item of items; track item) {
+    <div>{{ item }}</div>
+  }
+}
+
+
+-----------------------------
+
+3. Attribute Directives
+
+These change the appearance or behaviour of an existing element.
+
+1. ngClass
+
+Problem: We want to show active employees in green and inactive employees in red.
+
+Make sure we have - CommonModule imported - these are old directives and modern Ang 17+ versions won't detect them.
+
+app.ts ->
+
+isEmpActive: boolean = true;
+
+app.html ->
+
+<div [ngClass] = "isActive ? 'active' : 'inActive'">
+	<p>Employee Name: {{empName}}</p>
+	<p>Employee Age: {{age}}
+<div/>
+
+app.css ->
+
+.active{
+	background-color : black;
+	color: green;
+}
+
+2. ngStyle
+
+Problem: Sometimes we want to apply styles dynamically without creating separate CSS classes.
+
+Example: 
+
+<p [ngStyle]= "{'color': isActive ? 'green' : 'red'}">
+	Employee Status
+</p>
+
+This changes the text colour based on the variable.
+
+--------------------
+
+Important: Standalone component imports
+
+In our Angular 22 application, these older directives are not automatically available in every standalone component.
+
+For *ngIf, *ngFor, ngClass and ngStyle, import CommonModule from @angular/common into the component that uses them.
+
+---------------------
+
+Important modern Angular concept: @if and @for
+-----------
+
+Angular introduced built-in control flow syntax, so modern Angular applications can use these 
+instead of the older structural directive syntax.
+
+html file ->
+
+Modern conditional rendering:
+
+@if(isEmpActive){
+	<p>Employee is active</p>
+}@else{
+	<p>Employee is in active</p>
+}
+
+
+Modern looping:
+
+@for(emp of empArr; trcak emp.id){
+	<p>{{ emp.empName }} - {{ emp.salary }}</p>
+}
+
+Notice track emp.id: Angular uses the employee ID to identify each record efficiently when the list changes.
+
+-------------------------
+
+Quick interview comparison
+
+Directive	Purpose
+
+*ngIf	    Conditional rendering
+*ngFor	    Loop through arrays
+ngClass	    Dynamically apply CSS classes
+ngStyle	    Dynamically apply inline styles
+
+1. What is the difference between structural and attribute directives?
+
+"Structural directives change the DOM structure by adding or removing elements. 
+Attribute directives change the appearance or behaviour of an existing element."
