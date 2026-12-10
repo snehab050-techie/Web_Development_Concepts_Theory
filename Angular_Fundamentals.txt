@@ -101,3 +101,127 @@ We should see the Employee Management System heading and Employee List content.
 5. How do you use one component inside another component?
 
 <----------------------->
+
+Data Binding in Angular
+------------------------
+
+Data binding means connecting the TypeScript data with the HTML page.
+
+For example, imagine we have an employee name in our TypeScript file:
+
+employeeName = 'John Doe'
+
+How do we display that name in our HTML page?
+
+How do we call a TypeScript method when someone clicks a button?
+
+Data binding helps us do these things.
+
+Angular has four important types of data binding.
+
+1. Interpolation
+
+<p>Employee Name: {{ empName }}</p>
+
+<p>Employee age: {{ age }}</p>
+
+The {{ }} are called interpolation.
+
+Angular reads the variable values from the component class and displays them in HTML.
+
+Remember: Interpolation is mainly used to display values in HTML.
+
+TypeScript -> HTML
+
+2. Property Binding
+
+app.ts file -> isActive: boolean = false;
+
+app.html -> 
+
+<button [disabled]="!isActive">Activate Employee</button>
+
+[] -> Property binding
+
+Disable button when employee is not active
+
+Remember: Property binding sets an HTML element property using a TypeScript value.
+
+TypeScript -> HTML
+
+3. Event Binding
+
+When a user clicks a button, we want Angular to execute some TypeScript logic.
+
+app.ts file ->
+
+showMessage(){
+	alert('You clciked button!');
+}
+
+app.html ->
+
+<button (click)="showMessage()">Click Me</button>
+
+() -> Event Binding
+
+Other common events include:
+
+- (click) — mouse click
+- (input) — input value changes
+- (change) — value changes
+- (keyup) — keyboard key released
+
+Remember: Event binding handles user actions.
+
+HTML -> TypeScript
+
+4. Two-way data binding
+
+Suppose the user enters an employee name in a textbox. 
+We want the TypeScript variable to update automatically. If the variable changes, 
+the displayed input value should also update.
+
+Angular provides [(ngModel)] for this.
+
+import FormsModule -> to use ngModel
+
+app.ts ->
+
+import { FormsModule } from '@angular/forms';
+imports: [RouterOutlet, EmployeeList, FormsModule],
+
+employeeName:string = "Mark";
+
+app.html ->
+
+<h3>Update Employee Name</h3>
+
+<input type="text" [(ngModel)]="employeeName">
+
+<p>Updated Emp Name: {{employeeName}}</p>
+
+When we type in the textbox, the paragraph updates automatically.
+
+Notice this syntax:
+
+[(ngModel)]
+
+It combines:
+
+- [ ] property binding
+- ( ) event binding
+
+That's why it is called two-way data binding.
+
+TS <-> HTML
+
+Quick comparison for interviews
+----------------------------------
+
+Binding	            Syntax	           Direction
+
+Interpolation	  {{ value }}	           TS → HTML
+Property	 [property]="value"	   TS → HTML
+Event	         (event)="method()"	   HTML → TS
+Two-way	         [(ngModel)]="value"	   Both directions
