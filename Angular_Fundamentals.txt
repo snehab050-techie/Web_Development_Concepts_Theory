@@ -394,3 +394,80 @@ ngStyle	    Dynamically apply inline styles
 
 "Structural directives change the DOM structure by adding or removing elements. 
 Attribute directives change the appearance or behaviour of an existing element."
+
+Angular Services and Dependency Injection (DI)
+-------------------------------------------------
+
+A service is a reusable class that contains business logic or shared functionality.
+
+The component focuses on displaying data. The service handles communication and reusable logic.
+
+Dependency Injection (DI)
+-----------------------
+
+A simple example.
+
+Our Employee List component needs EmployeeService.
+
+Instead of manually creating a service object using new EmployeeService(), Angular can provide the service to the component automatically.
+
+This mechanism is called Dependency Injection.
+
+Creating Angular Service
+-------------------------
+
+ng generate service services/employee
+
+A service class will be created under src/app/services/employee-Service.ts
+
+This class -> employee-Service.ts is annotated with @Service which makes it aviailable for dependency injection.
+
+Create Mock data of employees that can be used by other components.
+
+Inject this service in one component ,lets say -> employee-list need EployeeService data so inject EmployeeService in employee-list.ts file
+
+	a) import EmployeeService, Employees interface
+	b) private empService = inject(EmployeeService)
+	   employeesArr : Employees[] = this.empService.getEmployees();  //call method
+
+Display data using employee-list.html file -> dispaly array of objects -> use @for
+
+Finally add the employee-list selector in app.html file -> so that it can be displayes on web page
+
+<----------------------------->
+
+1. What is an Angular service?
+
+"An Angular service is a reusable class used to manage shared data, business logic and API communication. 
+It helps keep components clean and avoids code duplication."
+
+2. What is Dependency Injection?
+
+"Dependency Injection is a design pattern where Angular provides the required objects or dependencies to a class 
+instead of the class creating them manually."
+
+3. Why do we use services?
+
+- Code reusability.
+- Avoid code duplication.
+- Separate business logic from UI.
+- Share data between components.
+- Handle backend API communication.
+
+4. What is the difference between a component and a service?
+
+Component	                 Service
+
+Manages UI.	              Manages reusable logic/data.
+Has an HTML template.	      Usually has no HTML template.
+Uses @Component.	       Commonly uses @Injectable.
+Displays information.	     Provides information and functionality.
+
+Hands-on practice :
+
+[1] Generate EmployeeService using Angular CLI.
+[2] Move employee array into the service.
+[3] Create getEmployees() method.
+[4] Inject EmployeeService into EmployeeList.
+[5] Display employee data using @for.
+[6] Verify all three employees appear in the browser.
