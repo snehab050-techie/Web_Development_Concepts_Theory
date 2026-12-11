@@ -648,3 +648,88 @@ Q4. What is the difference between setValue() and patchValue()?
 Q5. What is formControlName?
 
 It connects an HTML input element to a FormControl defined inside a FormGroup.
+
+Angular HTTPClient
+---------------------
+
+Need :
+
+Imagine your Employee Management application.
+
+Your Spring Boot backend has APIs such as:
+- Get all employees
+- Get employee by ID
+- Add employee
+- Update employee
+- Delete employee
+How does Angular communicate with these APIs?
+
+Angular uses HttpClient to send HTTP requests to the backend and receive responses.
+
+How Angular communicates with Spring Boot
+---------------------------
+
+Angular Component - Employee List UI
+	|
+Calls service method - Angular EmployeeService
+	|
+HttpClient sends request
+	|
+HTTP request / response
+	|
+Spring Boot REST API
+	|
+Controller → Service → Repository → MySQL
+
+Important HTTP methods
+--------------------------
+
+GET - Retrieve data - Get all employees
+POST - Create data - Add employee
+PUT - Update complete resource - Update employee
+PATCH - Partially update resource - Update employee salary
+DELETE - Delete data - Delete employee
+
+How to configure HttpClient in Angular 22
+----------------------------------------
+
+In app.config.ts 
+
+add -> provideHttpClient() for providers ->
+
+  providers: [provideBrowserGlobalErrorListeners(), provideRouter(routes), provideHttpClient()],
+
+1) Implement GET API in EmployeeService
+
+- In Employee Service class:
+
+  import -> HttpClient, Observable
+
+- Inside service class inject
+
+	private http = inject(HttpClient);
+
+- Add the API URL and GET method:
+
+private apiUrl = 'http://localhost:8080/api/employees';
+
+getEmployees(): Observable<Employees[]> {
+  return this.http.get<Employees[]>(this.apiUrl);
+}
+
+- Then call this service through component (EmployeeList.ts file) by implementing OnInit interface
+- use subsribe() to recieve data from client
+- Important: HTTP requests are asynchronous. The response does not necessarily arrive immediately, so we subscribe to receive it when it arrives.
+
+
+1. Why do we use provideHttpClient()?
+
+It configures and provides Angular's HTTP client so that services and components can inject 
+and use HttpClient.
+
+2. How would you integrate your Angular Employee Management application with your Spring Boot backend?
+
+I would create an Angular service and inject HttpClient into it. 
+I would define methods for GET, POST, PUT and DELETE operations. 
+Then I would inject that service into the component and subscribe to the returned Observables 
+to handle the API responses.
