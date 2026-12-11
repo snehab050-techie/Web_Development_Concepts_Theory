@@ -504,3 +504,147 @@ Q4. Difference between routerLink and href?
 Q5. Where do we configure routes?
 
 "In a standalone Angular application, routes are commonly defined in app.routes.ts and registered using provideRouter() in the application configuration."
+
+Angular Forms And Validation
+------------------------------
+
+Angular forms help us collect user input, track form values, validate data and submit it to the backend.
+
+Two types of Angular Forms
+
+Template-driven forms	                      Reactive forms
+
+Form logic mainly managed in HTML	 Form logic mainly managed in TypeScript
+Uses ngModel	                         Uses FormGroup and FormControl
+Suitable for simple forms	         Suitable for complex forms
+Less control	                         More control and easier testing
+
+Template-driven forms are suitable for simple forms, while reactive forms are preferred for 
+complex forms because they provide more control over form structure and validation.
+
+Important Reactive Forms concepts
+---------------------------------
+
+Example : an employee form with three fields.
+
+- FormControl — represents one input field, such as employee name.
+- FormGroup — groups multiple form controls together into one form.
+- Validators — defines validation rules, such as required fields and valid email format.
+		Validators apply rules to individual controls or the complete form.
+
+Creating Reactive Form in Angular
+-----------------------------------
+
+Example: Creating form to add an employee
+
+employee-list.ts
+
+Step 1: Import ReactiveFormsModule
+
+import { ReactiveFormsModule } from '@angular/forms';
+import { FormGroup, FormControl, Validators } from '@angular/forms';
+
+Add ReactiveFormsModule to the component's imports array:
+
+imports: [ReactiveFormsModule],
+
+Step 2: Create the form in TypeScript
+
+employeeForm = new FormGroup({
+  empName: new FormControl('', Validators.required),
+
+  email: new FormControl('', [
+    Validators.required,
+    Validators.email
+  ]),
+
+  salary: new FormControl(0, [
+    Validators.required,
+    Validators.min(1)
+  ])
+});
+
+
+Here,
+
+new FormGroup() - Creates the complete form
+new FormControl() - Creates an individual field
+Validators.required - Field cannot be empty
+Validators.email - Checks email format
+Validators.min(1) - Salary must be at least 1
+
+Step 3: Connect the form to HTML
+
+employee-list.html
+
+<h2>Add Employee</h2>
+
+<form [formGroup]="employeeForm" (ngSubmit)="onSubmit()">
+
+  <label>Employee Name</label>
+  <input type="text" formControlName="empName">
+
+  @if (employeeForm.controls.empName.invalid &&
+       employeeForm.controls.empName.touched) {
+    <p>Name is required.</p>
+  }
+
+  <label>Email</label>
+  <input type="email" formControlName="email">
+
+  @if (employeeForm.controls.email.invalid &&
+       employeeForm.controls.email.touched) {
+    <p>Please enter a valid email.</p>
+  }
+
+  <label>Salary</label>
+  <input type="number" formControlName="salary">
+
+  @if (employeeForm.controls.salary.invalid &&
+       employeeForm.controls.salary.touched) {
+    <p>Salary must be greater than zero.</p>
+  }
+
+  <button type="submit" [disabled]="employeeForm.invalid">
+    Add Employee
+  </button>
+
+</form>
+
+Step 4: Add the submit method
+
+employee-list.ts file
+
+onSubmit() {
+  if (this.employeeForm.valid) {
+    console.log(this.employeeForm.value);
+  }
+}
+
+We're just printing the values in the browser console. Later, we'll send them to Spring Boot using HTTP Client.
+
+<------------------------->
+
+Important questions
+
+Q1. What is Reactive Forms?
+
+Reactive Forms is an Angular approach where form controls and validation are defined programmatically in TypeScript.
+
+Q2. Difference between FormGroup and FormControl?
+
+- FormControl represents one input field.
+- FormGroup represents a collection of form controls.
+
+Q3. What are Validators?
+
+Validators are predefined functions used to check whether form inputs satisfy certain conditions, such as required, email, minimum and maximum length.
+
+Q4. What is the difference between setValue() and patchValue()?
+
+- setValue() requires values for all controls in the group.
+- patchValue() updates only the controls for which values are provided.
+
+Q5. What is formControlName?
+
+It connects an HTML input element to a FormControl defined inside a FormGroup.
