@@ -97,7 +97,7 @@ We should see the Employee Management System heading and Employee List content.
 1. What is an Angular component?
 2. What is the purpose of @Component?
 3. What is a selector?
-4. What is a standalone component?
+4. What is a standalone component? - A component that works independently without needing to register under NgModule
 5. How do you use one component inside another component?
 
 <----------------------->
@@ -432,7 +432,7 @@ Inject this service in one component ,lets say -> employee-list need EployeeServ
 
 Display data using employee-list.html file -> dispaly array of objects -> use @for
 
-Finally add the employee-list selector in app.html file -> so that it can be displayes on web page
+Finally add the employee-list selector in app.html file -> so that it can be displayed on web page
 
 <----------------------------->
 
@@ -460,7 +460,7 @@ Component	                 Service
 
 Manages UI.	              Manages reusable logic/data.
 Has an HTML template.	      Usually has no HTML template.
-Uses @Component.	       Commonly uses @Injectable.
+Uses @Component.	      Commonly uses @Injectable / @Service in modern angular
 Displays information.	     Provides information and functionality.
 
 Hands-on practice :
@@ -471,3 +471,36 @@ Hands-on practice :
 [4] Inject EmployeeService into EmployeeList.
 [5] Display employee data using @for.
 [6] Verify all three employees appear in the browser.
+
+Angular Routing
+-----------------
+
+Routing allows users to navigate between different views/HTML pages based on the URL.
+
+Important questions:
+
+Q1. What is Angular Routing?
+
+"Angular Routing allows navigation between different components or views based on the URL 
+without reloading the entire application."
+
+Q2. What is router-outlet?
+
+"It is a placeholder where Angular displays the component corresponding to the current route."
+<router-outlet></router-outlet>
+
+Q3. What is routerLink?
+
+"It is an Angular directive used to navigate between routes."
+<nav>
+	<a routerLink="/employees">Employee List</a>
+</nav>
+
+Q4. Difference between routerLink and href?
+
+- routerLink performs Angular application navigation.
+- href performs normal browser navigation and may reload the page.
+
+Q5. Where do we configure routes?
+
+"In a standalone Angular application, routes are commonly defined in app.routes.ts and registered using provideRouter() in the application configuration."
