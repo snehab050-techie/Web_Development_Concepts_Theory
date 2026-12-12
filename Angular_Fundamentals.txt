@@ -815,5 +815,50 @@ catchError() - Handles errors
 switchMap() - Switches to a new inner Observable
 debounceTime() - Waits for a pause before emitting
 
+Angular Lifecycle Hooks
+--------------------------
+
+Every Angular component goes through different stages:
+
+- Component is created.
+- Component receives data.
+- Component displays its UI.
+- Component is destroyed.
+
+Angular provides lifecycle hooks so that we can execute code at particular stages.
+
+For example, when an Employee List component loads, we want to fetch employees from the backend.
+
+We commonly use ngOnInit() for this.
+
+Important lifecycle hooks
+----------------------
+
+1) ngOnInit()
+
+Used for initialization work, such as fetching employee data.
+
+2) ngOnChanges()
+
+Used when an input property received from a parent component changes.
+
+3) ngOnDestroy()
+
+Called just before the component is destroyed.
+
+Used for cleanup, such as unsubscribing from manually managed subscriptions or removing event listeners.
+
+Constuctor Vs ngOnInit
+------------------------
+
+Constructor	                                                 ngOnInit
+
+TypeScript/JavaScript class feature	                    Angular lifecycle hook
+Used for dependency injection and basic initialization	    Used for component initialization logic
+Runs when class instance is created	                    Runs after Angular initializes component inputs
+Not an Angular lifecycle hook	                            Is an Angular lifecycle hook
+
+Use the constructor mainly for dependency injection, and ngOnInit for initialization logic such as fetching data from APIs.
+
 
 
