@@ -733,3 +733,87 @@ I would create an Angular service and inject HttpClient into it.
 I would define methods for GET, POST, PUT and DELETE operations. 
 Then I would inject that service into the component and subscribe to the returned Observables 
 to handle the API responses.
+
+------------------------------------
+
+Angular uses HttpClient to send HTTP requests to the backend and receive responses.
+
+HTTP methods - GET, POST, PUT, DELETE, PATCH
+
+To use HttpClient - register it under app.config.ts -> under providers -> provideHttpClient()
+
+Then service has to use HttpClient to send Http Requests to Backend 
+
+	-> inject(HttpClient) in service class
+	-> import HttClient, Observable and Inject
+	-> add apiUrl = 'http://localhost:8080/api/employees'
+	-> call this url using get() method -> get(apiUrl)
+	-> the response type will Observable from RxJS
+
+Then Component has to call this service to render data on UI
+
+	-> Call the method (from service class which calls url)
+	-> use subscribe() -> listens for the API response
+
+Important: HTTP requests are asynchronous. The response does not necessarily arrive immediately, so we subscribe to receive it when it arrives.
+
+-------------------------------------------
+
+Observables and RxJS
+----------------------
+
+In simple words:
+
+An Observable is a way to receive data over time.
+
+Imagine Angular requests employee data from Spring Boot.
+
+The backend might take some time to respond. Observable represents the stream of data that may arrive later.
+
+Angular HttpClient returns Observables by default.
+
+RxJS is the library that provides Observables and operators to work with asynchronous data.
+
+-> subscribe()?
+
+An Observable does not usually start sending its values until something subscribes to it.
+
+For example:
+
+this.employeeService.getEmployees().subscribe({
+  next: (data) => {
+    console.log(data);
+  },
+  error: (err) => {
+    console.log(err);
+  },
+  complete: () => {
+    console.log('Request completed');
+  }
+});
+
+
+Understand these three callbacks:
+
+next - Receives data
+error - Handles errors
+complete - Runs when the stream finishes
+
+Observable vs Promise
+------------------------
+
+A Promise handles a single asynchronous result, whereas an Observable can handle multiple values over time. 
+Observables also support operators, cancellation through unsubscription and stream transformations.
+
+Important RxJS operators
+------------------------
+
+map() - Transforms emitted data
+filter() - Filters emitted values
+tap() - Performs side effects, such as logging
+catchError() - Handles errors
+switchMap() - Switches to a new inner Observable
+debounceTime() - Waits for a pause before emitting
+
+
+
