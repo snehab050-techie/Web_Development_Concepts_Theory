@@ -8,7 +8,13 @@ A component is a small, independent building block of an Angular application's U
 
 A typical Angular component has three main parts:
 
+TypeScript file - Contains the logic and data
+HTML file - Defines what appears on the screen
+CSS file - Controls the appearance and styling
 
+There is also an important thing called the @Component decorator.
+
+It tells Angular that a particular TypeScript class should be treated as a component.
 
 --------------------
 
