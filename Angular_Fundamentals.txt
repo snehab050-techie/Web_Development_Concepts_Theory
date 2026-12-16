@@ -22,12 +22,6 @@ src/app/app.ts
 
 the important parts:
 
-- @Component — tells Angular this is a component.
-- selector — the custom HTML tag used to display this component.
-- imports — other components, directives or pipes this component uses.
-- templateUrl — connects the HTML file.
-- styleUrl — connects the CSS file.
-- export class App — TypeScript class containing the component's logic.
 
 For example, the app-root selector is used in src/index.html:
 <app-root></app-root>
