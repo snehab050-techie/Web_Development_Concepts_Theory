@@ -1,10 +1,3 @@
-TypeScript
--------------
-
-TypeScript is a strongly typed programming language built on JavaScript. 
-It adds features like static typing, interfaces and classes. TypeScript code is compiled into JavaScript, which browsers can execute.
-
-Remember: Browsers execute JavaScript, not TypeScript directly.
 
 Variables and data types in TypeScript
 ---------------------------------------
