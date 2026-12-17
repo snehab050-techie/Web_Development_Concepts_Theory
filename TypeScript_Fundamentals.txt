@@ -94,7 +94,6 @@ class Employee{
 TypeScript also supports constructors.
 A constructor is a special method that gets executed when we create an object of a class.
 
-
 Example:
 
 export class Employee{
@@ -112,7 +111,6 @@ export keyword -> allows other TypeScript files to import and use this class.
 ---------------------
 
 An object is an actual instance of a class.
-
 
 export class Employee{
 	userName:string;
@@ -249,7 +247,6 @@ export interface Employee {
   salary: number;
   department?: string;
 }
-
 
 department?: string;
 
